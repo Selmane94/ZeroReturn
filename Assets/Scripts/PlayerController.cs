@@ -53,13 +53,13 @@ public class PlayerController : MonoBehaviour
             
             playerDirection = new Vector2(directionX, directionY).normalized;
 
-            if (Input.GetKeyDown(KeyCode.Space) || Input.GetButtonDown("Fire2")){
+            if (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.JoystickButton7)){
                 EnterBoost();
-            } else if (Input.GetKeyUp(KeyCode.Space) || Input.GetButtonUp("Fire2")){
+            } else if (Input.GetKeyUp(KeyCode.Space) || Input.GetKeyUp(KeyCode.JoystickButton7)){
                 ExitBoost();
             }
 
-            if (Input.GetKeyDown(KeyCode.RightShift) || Input.GetButtonDown("Fire1")){
+            if (Input.GetKeyDown(KeyCode.RightShift) || Input.GetMouseButtonDown(0) || Input.GetKeyDown(KeyCode.JoystickButton1)){
                 PhaserWeapon.Instance.Shoot();
             }
         }
